@@ -2,11 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Vector3 } from 'three'
 
-<<<<<<< HEAD
-export const LIMIT = 40 // HU-02: límites del mapa
-=======
 export const LIMIT = 40 
->>>>>>> origin/main
 const SPEED = 8
 const forward = new Vector3()
 const right = new Vector3()
@@ -38,11 +34,7 @@ export default function Player() {
     if (k.Space) camera.position.y += step
     if (k.ShiftLeft) camera.position.y -= step
 
-<<<<<<< HEAD
-    // No salir de los límites del mapa
-=======
    
->>>>>>> origin/main
     camera.position.x = Math.max(-LIMIT, Math.min(LIMIT, camera.position.x))
     camera.position.z = Math.max(-LIMIT, Math.min(LIMIT, camera.position.z))
     camera.position.y = Math.max(1, Math.min(15, camera.position.y))
