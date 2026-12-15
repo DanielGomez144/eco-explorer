@@ -1,7 +1,16 @@
+<<<<<<< HEAD
 // HU-03: contenido educativo de cada elemento del ecosistema
 export const INFO = {
   fish: { title: '🐠 Pez tropical', text: 'Los peces mantienen el equilibrio del arrecife: controlan las algas y sirven de alimento a otras especies. La contaminación reduce su número.' },
   turtle: { title: '🐢 Tortuga marina', text: 'Suele confundir las bolsas plásticas con medusas y comérselas. Cada residuo que se retira ayuda a protegerla.' },
+=======
+
+export const INFO = {
+  fish: { title: '🐠 Pez tropical', text: 'Los peces mantienen el equilibrio del arrecife: controlan las algas y sirven de alimento a otras especies. La contaminación reduce su número.' },
+  turtle: { title: '🐢 Tortuga marina', text: 'Suele confundir las bolsas plásticas con medusas y comérselas. Cada residuo que se retira ayuda a protegerla.' },
+  turtleAffected: { title: '🐢 Tortuga enredada', text: 'Está atrapada en una red abandonada y no puede nadar con libertad. ¡Identificaste el problema! Ahora elige cómo ayudarla.' },
+  turtleFreed: { title: '🐢 ¡Tortuga liberada!', text: 'Retiraste la red y la tortuga volvió a nadar libre.' },
+>>>>>>> origin/main
   coral: { title: '🪸 Coral', text: 'Es un animal que forma arrecifes y da refugio a gran parte de la vida marina. Es muy sensible al agua contaminada.' },
   trash: {
     bottle: { title: '🍾 Botella plástica', text: 'Tarda siglos en degradarse y se fragmenta en microplásticos que terminan en la cadena alimentaria.' },

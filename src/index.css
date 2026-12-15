@@ -11,3 +11,14 @@ html, body, #root { margin: 0; height: 100%; font-family: system-ui, sans-serif;
 .prompt { position: fixed; top: 56%; left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: 14px; pointer-events: none; }
 .info { position: fixed; right: 16px; top: 16px; width: min(320px, 80vw); padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.95); color: #0a2a3a; pointer-events: none; }
 .info h3 { margin: 0 0 6px; } .info p { margin: 0 0 6px; font-size: 14px; } .info .reward { color: #0b8a5f; font-weight: 600; }
+<<<<<<< HEAD
+=======
+.toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); max-width: min(480px, 80vw); padding: 10px 16px; border-radius: 10px; background: rgba(120,30,20,.9); color: #fff; font-size: 14px; text-align: center; pointer-events: none; }
+.finish { position: fixed; bottom: 12px; right: 12px; padding: 10px 16px; border: 0; border-radius: 999px; background: #f0b429; color: #3a2a00; font-size: 14px; cursor: pointer; pointer-events: auto; }
+.challenges { margin-top: 4px; font-size: 13px; display: grid; gap: 2px; }
+.gain { position: fixed; top: 40%; left: 50%; transform: translateX(-50%); font-size: 36px; font-weight: 700; color: #7dffcf; text-shadow: 0 2px 6px #000; pointer-events: none; animation: gain 1.2s ease-out forwards; }
+@keyframes gain { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -80px; } }
+.result .big { font-size: 64px; font-weight: 700; }
+.result ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; text-align: left; }
+.loader { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(2,31,51,.85); color: #fff; font-size: 20px; pointer-events: none; }
+>>>>>>> origin/main
