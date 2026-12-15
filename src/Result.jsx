@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useGame, CHALLENGES, AFFECTED, TRASH_BASE } from './store'
 
-// HU-08: pantalla de resultado final
+
 export default function Result() {
   const g = useGame()
   useEffect(() => { document.exitPointerLock && document.exitPointerLock() }, [])

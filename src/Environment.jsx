@@ -1,4 +1,4 @@
-// HU-06: el agua, la niebla y el barco reflejan el estado del ecosistema
+
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Color } from 'three'
@@ -31,7 +31,7 @@ export default function Environment() {
     const k = Math.min(1, dt * 2)
     bg.current.lerp(tmp, k)
     fog.current.color.lerp(tmp, k)
-    fog.current.far += (20 + 40 * h - fog.current.far) * k // menos visibilidad si hay contaminación
+    fog.current.far += (20 + 40 * h - fog.current.far) * k 
   })
   return (
     <>

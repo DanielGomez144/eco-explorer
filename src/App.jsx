@@ -35,7 +35,7 @@ export default function App() {
     g.setInfo(INFO[data.type]) // HU-03
   }, [])
 
-  // HU-06: actividad contaminante periódica (P la dispara a mano para pruebas)
+ 
   useEffect(() => {
     if (!entered || finished) return
     const first = setTimeout(() => useGame.getState().pollute(), 25000)

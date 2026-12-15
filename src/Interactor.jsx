@@ -7,7 +7,7 @@ const ray = new Raycaster()
 const center = new Vector2(0, 0)
 function findData(o) { while (o) { if (o.userData && o.userData.type) return o.userData; o = o.parent } return null }
 
-// Apunta con el centro de la pantalla (mira) y activa con clic o la tecla E
+
 export default function Interactor({ onTarget, onAction }) {
   const { camera, scene } = useThree()
   const current = useRef(null)
@@ -28,7 +28,7 @@ export default function Interactor({ onTarget, onAction }) {
 
   useEffect(() => {
     const act = (kind) => cb.current.onAction(current.current ? current.current.data : null, kind)
-    const onClick = () => { if (document.pointerLockElement) act('main') } // el primer clic solo captura el mouse
+    const onClick = () => { if (document.pointerLockElement) act('main') } 
     const onKey = (e) => { if (e.code === 'KeyE') act('main'); if (e.code === 'KeyF') act('alt') }
     window.addEventListener('click', onClick)
     window.addEventListener('keydown', onKey)

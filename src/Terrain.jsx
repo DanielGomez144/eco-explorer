@@ -1,4 +1,4 @@
-// Fondo marino: baldosas del modelo terreno.glb en espejo (los bordes encajan sin saltos)
+
 import { useEffect, useMemo, useRef } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { Raycaster, Vector3, RepeatWrapping } from 'three'
@@ -6,10 +6,10 @@ import { Raycaster, Vector3, RepeatWrapping } from 'three'
 const URL = `${import.meta.env.BASE_URL}models/terreno.glb`
 useGLTF.preload(URL)
 
-const S = 62 // profundidad de cada baldosa en unidades (el ancho es ≈ 0,71 × S)
+const S = 62 
 const W = S * 0.7143
-const SY = S * 0.2 // relieve vertical ≈ 0,6 unidades
-const REPEAT = 3 // veces que se repite la textura por baldosa (más detalle)
+const SY = S * 0.2 
+const REPEAT = 3 
 const TILES = []
 for (const i of [-1, 0, 1]) for (const j of [-0.5, 0.5]) TILES.push({ key: `${i}_${j}`, pos: [i * W, 0, j * S], sx: i === 0 ? 1 : -1, sz: j > 0 ? 1 : -1 })
 
@@ -28,7 +28,7 @@ export default function Terrain({ onReady }) {
   const group = useRef()
   const tiles = useMemo(() => TILES.map(() => scene.clone(true)), [scene])
 
-  // Más detalle: la textura se repite y se acentúa el relieve del mapa de normales
+
   useEffect(() => {
     scene.traverse((o) => {
       if (!o.isMesh) return
@@ -45,7 +45,7 @@ export default function Terrain({ onReady }) {
     })
   }, [scene])
 
-  // Altura del suelo en (x, z) para apoyar corales, residuos y tortugas
+  
   useEffect(() => {
     const g = group.current
     g.updateMatrixWorld(true)
