@@ -1,4 +1,4 @@
-
+// TH-05: pruebas funcionales de la lógica del juego (npm test)
 import { describe, it, expect, beforeEach } from 'vitest'
 import { useGame, POINTS, TRASH_BASE } from './store'
 

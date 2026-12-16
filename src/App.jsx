@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState, useCallback } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { PointerLockControls, Stats, useProgress } from '@react-three/drei'
+import { Physics } from '@react-three/rapier'
 import Ecosystem from './Ecosystem'
 import Environment from './Environment'
 import Player from './Player'
@@ -19,6 +20,7 @@ export default function App() {
   const [entered, setEntered] = useState(false)
   const setTarget = useGame((s) => s.setTarget)
   const finished = useGame((s) => s.finished)
+  const debug = new URLSearchParams(window.location.search).has('debug')
 
   const onAction = useCallback((data, kind) => {
     const g = useGame.getState()
@@ -35,7 +37,7 @@ export default function App() {
     g.setInfo(INFO[data.type]) // HU-03
   }, [])
 
- 
+  // HU-06: actividad contaminante periódica (P la dispara a mano para pruebas)
   useEffect(() => {
     if (!entered || finished) return
     const first = setTimeout(() => useGame.getState().pollute(), 25000)
@@ -61,11 +63,15 @@ export default function App() {
     <>
       <Canvas camera={{ position: [0, 2, 12], fov: 70 }} dpr={[1, 1.5]}>
         <Environment />
-        <Suspense fallback={null}><Ecosystem /></Suspense>
-        <Player />
+        <Suspense fallback={null}>
+          <Physics gravity={[0, -2.5, 0]} debug={debug}>
+            <Ecosystem />
+            <Player />
+          </Physics>
+        </Suspense>
         <Interactor onTarget={setTarget} onAction={onAction} />
         <PointerLockControls />
-        {new URLSearchParams(window.location.search).has('debug') && <Stats />}
+        {debug && <Stats />}
       </Canvas>
       <UI />
       <Loader />

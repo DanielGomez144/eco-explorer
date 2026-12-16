@@ -27,3 +27,14 @@ Probar en Chrome, Firefox y Edge (escritorio). Registrar versión y resultado.
 - [ ] Sin errores en consola en Chrome y Firefox
 - [ ] Código revisado e integrado en main
 - [ ] Desplegado y aceptado en la Sprint Review
+
+## 6. Físicas y shaders (TH-07 y TH-08)
+| Prueba | Resultado esperado | OK |
+|---|---|---|
+| Caminar contra un coral, una tortuga o el terreno | La cámara se detiene, no los atraviesa | ☐ |
+| Caminar contra el borde del mapa | Pared invisible | ☐ |
+| Pulsar P y observar los residuos nuevos | Caen desde arriba despacio y quedan sobre el fondo | ☐ |
+| Mirar el suelo | Ondas de luz (cáusticas) animadas | ☐ |
+| Mirar hacia arriba | Superficie con olas | ☐ |
+| Bajar el estado del ecosistema (P varias veces) | Las cáusticas se apagan y la superficie se vuelve verde pardo | ☐ |
+`npm test` incluye `src/physics.test.js` (caída amortiguada y pared).

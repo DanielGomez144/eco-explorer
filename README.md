@@ -52,3 +52,14 @@ Los modelos están en `public/models/` y se cargan en `src/models.jsx` con `useG
 Los originales pesaban 40 MB; se optimizaron a 1,5 MB (texturas reducidas y en WebP, menos triángulos, sin mapas de normales).
 Si algún modelo se ve al revés, ajusta `rotation` o `scale` en `src/models.jsx`. Por ejemplo, la tortuga usa `rotation={[0, Math.PI, 0]}`: quítalo si nada hacia atrás.
 Ver `docs/CREDITOS.md` para la autoría y licencia de cada modelo.
+
+## Físicas y shaders
+**Físicas (Rapier, `@react-three/rapier`)**
+- `src/Player.jsx`: el jugador es una esfera con cuerpo físico. Choca con el terreno, los corales, las tortugas y las paredes del mapa; ya no atraviesa nada. Un techo invisible lo mantiene bajo la superficie.
+- `src/Terrain.jsx`: cada baldosa del terreno tiene una malla de colisión (`TrimeshCollider`) idéntica a la visible.
+- `src/Ecosystem.jsx`: corales y tortugas son cuerpos fijos con colisión. Los residuos son cuerpos dinámicos: los del vertido caen desde la superficie, se hunden despacio (amortiguación del agua) y se apoyan sobre el fondo.
+- Con `?debug` en la dirección se dibujan los colliders y los FPS.
+
+**Shaders propios (GLSL, `src/shaders.js`)**
+- Cáusticas: ondas de luz animadas sobre el terreno y los corales, inyectadas en los materiales de Three.js con `onBeforeCompile`. Se atenúan cuando el agua está contaminada.
+- Superficie del agua: `ShaderMaterial` con olas en el vertex shader y color, brillo Fresnel y transparencia en el fragment shader. Se ve al mirar hacia arriba y se enturbia según el estado del ecosistema.
